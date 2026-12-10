@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>paperblade.css demo</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@sveti/blades@3.1.4/css/blades.min.css">
+  <style>
+    /* Demo-only chrome. Not part of paperblade.css. */
+    .demo-toolbar {
+      position: sticky; top: 0; z-index: 10;
+      display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: center;
+      padding: .5rem 1rem;
+      background: var(--pico-background-color);
+      border-bottom: 1px solid var(--pico-muted-border-color);
+      font-size: .875rem;
+    }
+    .demo-toolbar fieldset { display: flex; gap: .75rem; margin: 0; padding: 0; border: 0; }
+    .demo-toolbar legend { float: left; margin-inline-end: .5rem; color: var(--pico-muted-color); }
+    .demo-toolbar label { margin: 0; }
+    .demo-toolbar input { margin-bottom: 0; }
+
+    /* Intro */
+    .demo-intro { padding-block: 3rem; }
+    .demo-lead { font-size: 1.25rem; line-height: 1.75rem; }
+
+    /* Contents: categories in columns */
+    .demo-contents { columns: 11rem auto; column-gap: 1.5rem; margin-bottom: var(--paperblade-section-spacing); }
+    .demo-contents > div { break-inside: avoid; margin-bottom: 1.5rem; }
+    .demo-contents ul { padding: 0; margin: 0; }
+    .demo-contents li { list-style: none; margin-bottom: .25rem; }
+
+    /* Each example sits in a frame, so the component is distinct from the page around it */
+    .demo-example {
+      margin-bottom: .5rem;
+      padding: 1.5rem;
+      border: 1px dashed var(--paperblade-border-strong, var(--pico-muted-border-color));
+      border-radius: .75rem;
+    }
+    .demo-example > :last-child, .demo-example > :last-child > :last-child { margin-bottom: 0; }
+
+    /* Markup under each example */
+    .demo-code { margin-bottom: 2rem; border-bottom: 0; }
+    .demo-code > summary { color: var(--pico-muted-color); font-size: .875rem; }
+    .demo-code pre { margin-bottom: 0; }
+
+    .demo-guidance { font-size: .9375rem; }
+
+    /* Back-to-top link closing each section */
+    .demo-back { margin-top: 1.5rem; font-size: .875rem; }
+
+    /* Keep jump targets clear of the sticky toolbar */
+    #top, main section { scroll-margin-top: 6.5rem; }
+    .demo-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: .5rem; }
+    .demo-swatches .callout { margin-bottom: 0; }
+    .demo-row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+  </style>
+</head>
+<body>
+  <div class="demo-toolbar" role="toolbar" aria-label="Demo controls">
+    <fieldset>
+      <legend>Theme</legend>
+      <label><input type="radio" name="theme" value="auto" checked> Auto</label>
+      <label><input type="radio" name="theme" value="light"> Light</label>
+      <label><input type="radio" name="theme" value="dark"> Dark</label>
+    </fieldset>
+    <label><input type="checkbox" role="switch" id="toggle-compact"> Blades compact mode</label>
+  </div>
+
+  <main class="container">
+
+      <header class="demo-intro" id="top">
+        <h1>paperblade.css</h1>
+        <p class="demo-lead">A Notion-inspired theme for <a href="https://blades.dev/">Blades CSS</a>.</p>
+        <p>This page shows every element and component. Each section says what the component is for, shows it, and gives its HTML. Use the toolbar to switch theme.</p>
+      </header>
+
+      <div class="demo-contents" role="navigation" aria-label="Contents">
+          <div>
+            <strong>Typography</strong>
+            <ul>
+              <li><a href="#headings">Headings</a></li>
+              <li><a href="#text">Text</a></li>
+              <li><a href="#lists">Lists</a></li>
+              <li><a href="#quotes-code">Quotes, dividers and code</a></li>
+            </ul>
+          </div>
+          <div>
+            <strong>Actions</strong>
+            <ul>
+              <li><a href="#buttons">Buttons</a></li>
+            </ul>
+          </div>
+          <div>
+            <strong>Input</strong>
+            <ul>
+              <li><a href="#forms">Forms</a></li>
+            </ul>
+          </div>
+          <div>
+            <strong>Data</strong>
+            <ul>
+              <li><a href="#table">Table</a></li>
+              <li><a href="#timeline">Timeline</a></li>
+            </ul>
+          </div>
+          <div>
+            <strong>Surfaces</strong>
+            <ul>
+              <li><a href="#cards">Cards</a></li>
+            </ul>
+          </div>
+          <div>
+            <strong>Overlays</strong>
+            <ul>
+              <li><a href="#menus">Menus</a></li>
+              <li><a href="#dialogs">Dialogs</a></li>
+              <li><a href="#tooltips">Tooltips</a></li>
+            </ul>
+          </div>
+          <div>
+            <strong>Disclosure</strong>
+            <ul>
+              <li><a href="#accordions">Accordions</a></li>
+            </ul>
+          </div>
+          <div>
+            <strong>Feedback</strong>
+            <ul>
+              <li><a href="#progress">Progress</a></li>
+            </ul>
+          </div>
+      </div>
+
+      <section id="headings">
+        <h2>Headings</h2>
+        <p>Six heading levels.</p>
+        <p class="demo-guidance"><strong>When to use it:</strong> Use one <code>h1</code> per page, then nest levels in order.</p>
+          <div class="demo-example">
+<h1>Heading level one</h1>
+<h2>Heading level two</h2>
+<h3>Heading level three</h3>
+<h4>Heading level four</h4>
+<h5>Heading level five</h5>
+<h6>Heading level six</h6>
+          </div>
+          <details class="demo-code">
+            <summary>Show HTML</summary>
+            <pre><code>&lt;h1&gt;Heading level one&lt;/h1&gt;
+&lt;h2&gt;Heading level two&lt;/h2&gt;
+&lt;h3&gt;Heading level three&lt;/h3&gt;
+&lt;h4&gt;Heading level four&lt;/h4&gt;
+&lt;h5&gt;Heading level five&lt;/h5&gt;
+&lt;h6&gt;Heading level six&lt;/h6&gt;</code></pre>
+          </details>
+        <h3>Heading group</h3>
+        <p>Put a heading and its subtitle in an <code>hgroup</code>; the subtitle is muted.</p>
+          <div class="demo-example">
+<hgroup>
+  <h3>Reading list</h3>
+  <p>Books to read this year</p>
+</hgroup>
+          </div>
+          <details class="demo-code">
+            <summary>Show HTML</summary>
+            <pre><code>&lt;hgroup&gt;
+  &lt;h3&gt;Reading list&lt;/h3&gt;
+  &lt;p&gt;Books to read this year&lt;/p&gt;
+&lt;/hgroup&gt;</code></pre>
+          </details>
+        <p class="demo-back"><a href="#top" class="secondary">Back to top</a></p>
+      </section>
+
+      <section id="text">
+        <h2>Text</h2>
+        <p>Paragraphs of body text, and the inline elements that sit inside them.</p>
+        <h3>Paragraphs</h3>
+          <div class="demo-example">
+<p>Hierarchy comes from size and weight rather than colour. Most of the separation on a page comes from whitespace, not lines.</p>
+<p>A second paragraph, to show the space between them.</p>
+          </div>
+          <details class="demo-code">
+            <summary>Show HTML</summary>
+            <pre><code>&lt;p&gt;Hierarchy comes from size and weight rather than colour. Most of the separation on a page comes from whitespace, not lines.&lt;/p&gt;
+&lt;p&gt;A second paragraph, to show the space between them.&lt;/p&gt;</code></pre>
+          </details>
+        <h3>Inline elements</h3>
+        <p>Links, emphasis, code and the other inline elements.</p>
+          <div class="demo-example">
+<p>A <a href="#">link</a>, a <a href="#" class="secondary">secondary link</a>, <strong>strong</strong>, <em>emphasis</em>, <mark>a highlight</mark>, <code>inline code</code>, <kbd>Ctrl</kbd> + <kbd>K</kbd>, <ins>an insertion</ins>, <del>a deletion</del> and <small>small print</small>.</p>
+          </div>
+          <details class="demo-code">
+            <summary>Show HTML</summary>
+            <pre><code>&lt;p&gt;A &lt;a href=&quot;#&quot;&gt;link&lt;/a&gt;, a &lt;a href=&quot;#&quot; class=&quot;secondary&quot;&gt;secondary link&lt;/a&gt;, &lt;strong&gt;strong&lt;/strong&gt;, &lt;em&gt;emphasis&lt;/em&gt;, &lt;mark&gt;a highlight&lt;/mark&gt;, &lt;code&gt;inline code&lt;/code&gt;, &lt;kbd&gt;Ctrl&lt;/kbd&gt; + &lt;kbd&gt;K&lt;/kbd&gt;, &lt;ins&gt;an insertion&lt;/ins&gt;, &lt;del&gt;a deletion&lt;/del&gt; and &lt;small&gt;small print&lt;/small&gt;.&lt;/p&gt;</code></pre>
+          </details>
+        <p class="demo-back"><a href="#top" class="secondary">Back to top</a></p>
+      </section>
+
+      <section id="lists">
+        <h2>Lists</h2>
+        <p>Unordered and ordered lists.</p>
+        <h3>Unordered</h3>
+        <p>Nest a list inside an item for sub-points.</p>
+          <div class="demo-example">
+<ul>
+  <li>An item</li>
+  <li>An item with a nested list
+    <ul>
+      <li>Nested item</li>
+      <li>Another nested item</li>
+    </ul>
+  </li>
+  <li>A final item</li>
+</ul>
+          </div>
+          <details class="demo-code">
+            <summary>Show HTML</summary>
+            <pre><code>&lt;ul&gt;
+  &lt;li&gt;An item&lt;/li&gt;
+  &lt;li&gt;An item with a nested list
+    &lt;ul&gt;
+      &lt;li&gt;Nested item&lt;/li&gt;
+      &lt;li&gt;Another nested item&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li&gt;A final item&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+          </details>
+        <h3>Ordered</h3>
+        <p>Use an ordered list when the sequence matters, such as steps.</p>
+          <div class="demo-example">
+<ol>
+  <li>First step</li>
+  <li>Second step</li>
+  <li>Third step</li>
+</ol>
+          </div>
+          <details class="demo-code">
+            <summary>Show HTML</summary>
+            <pre><code>&lt;ol&gt;
+  &lt;li&gt;First step&lt;/li&gt;
+  &lt;li&gt;Second step&lt;/li&gt;
+  &lt;li&gt;Third step&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+          </details>
+        <p class="demo-back"><a href="#top" class="secondary">Back to top</a></p>
+      </section>
+
+      <section id="quotes-code">
+        <h2>Quotes, dividers and code</h2>
+        <p>Quotes, dividers and code blocks.</p>
+        <h3>Quote</h3>
+        <p>Use a quote for someone else’s words.</p>
+          <div class="demo-example">
+<blockquote>
+  Whitespace, not lines, does most of the separating.
+  <footer><cite>Someone quotable</cite></footer>
+</blockquote>
+          </div>
+          <details class="demo-code">
+            <summary>Show HTML</summary>
+            <pre><code>&lt;blockquote&gt;
+  Whitespace, not lines, does most of the separating.
+  &lt;footer&gt;&lt;cite&gt;Someone quotable&lt;/cite&gt;&lt;/footer&gt;
+&lt;/blockquote&gt;</code></pre>
+          </details>
+        <h3>Divider</h3>
+        <p>Prefer whitespace between sections; use a divider only for a real change of topic.</p>
+          <div class="demo-example">
+<p>Before the break.</p>
+<hr>
+<p>After the break.</p>
+          </div>
+          <details class="demo-code">
+            <summary>Show HTML</summary>
+            <pre><code>&lt;p&gt;Before the break.&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;After the break.&lt;/p&gt;</code></pre>
+          </details>
+        <h3>Code block</h3>
+          <div class="demo-example">
+<pre><code>function greet(name) {
+  return `Hello, ${name}`;
+}</code></pre>
+          </div>
+          <details class="demo-code">
+            <summary>Show HTML</summary>
+            <pre><code>&lt;pre&gt;&lt;code&gt;function greet(name) {
+  return `Hello, ${name}`;
+}&lt;/code&gt;&lt;/pre&gt;</code></pre>
+          </details>
+        <p class="demo-back"><a href="#top" class="secondary">Back to top</a></p>
+      </section>
+
+      <section id="buttons">
+        <h2>Buttons</h2>
+        <p>Buttons trigger actions.</p>
+        <p class="demo-guidance"><strong>When to use it:</strong> Use one primary button per view for the main action, and secondary buttons for everything else.</p>
+        <h3>Primary</h3>
+        <p>The main action on the page.</p>
+          <div class="demo-example">
+<button>Save changes</button>
+          </div>
+          <details class="demo-code">
+            <summary>Show HTML</summary>
+            <pre><code>&lt;button&gt;Save changes&lt;/button&gt;</code></pre>
+          </details>
+        <h3>Secondary</h3>
+        <p>For every other action.</p>
+          <div class="demo-example">
+<button class="secondary">Cancel</button>
+          </div>
+          <details class="demo-code">
+            <summary>Show HTML</summary>
+            <pre><code>&lt;button class=&quot;secondary&quot;&gt;Cancel&lt;/button&gt;</code></pre>
+          </details>
+        <h3>Contrast</h3>
+        <p>For an action that must stand out from a busy area. Use sparingly.</p>
+          <div class="demo-example">
+<button class="contrast">Get started</button>
+          </div>
+          <details class="demo-code">
+            <summary>Show HTML</summary>
+            <pre><code>&lt;button class=&quot;contrast&quot;&gt;Get started&lt;/button&gt;</code></pre>
+          </details>
+        <h3>Outline</h3>
+          <div class="demo-example">
+<button class="outline">Outline</button>
+<button class="outline secondary">Outline secondary</button>
+          </div>
+          <details class="demo-code">
+            <summary>Show HTML</summary>
+            <pre><code>&lt;button class=&quot;outline&quot;&gt;Outline&lt;/button&gt;
+&lt;button class=&quot;outline secondary&quot;&gt;Outline secondary&lt;/button&gt;</code></pre>
+          </details>
+        <h3>Disabled</h3>
+        <p>Only disable a button if it’s clearer than letting people try and explaining what’s missing.</p>
+          <div class="demo-example">
+<button disabled>Disabled</button>
+          </div>
+          <details class="demo-code">
+            <summary>Show HTML</summary>
+            <pre><code>&lt;button disabled&gt;Disabled&lt;/button&gt;</code></pre>
+          </details>
+        <h3>Loading</h3>
+        <p><code>aria-busy="true"</code> shows a spinner and tells screen readers the button is busy.</p>
+          <div class="demo-example">
+<button aria-busy="true">Saving</button>
+          </div>
+          <details class="demo-code">
+            <summary>Show HTML</summary>
+            <pre><code>&lt;button aria-busy=&quot;true&quot;&gt;Saving&lt;/button&gt;</code></pre>
+          </details>
+        <h3>Grouped</h3>
+        <p>Join related choices with <code>role="group"</code>.</p>
+          <div class="demo-example">
+<div role="group">
+  <button>Day</button>
+  <button class="secondary">Week</button>
+  <button class="secondary">Month</button>
+</div>
+          </div>
+          <details class="demo-code">
+            <summary>Show HTML</summary>
+            <pre><code>&lt;div role=&quot;group&quot;&gt;
+  &lt;button&gt;Day&lt;/button&gt;
+  &lt;button class=&quot;secondary&quot;&gt;Week&lt;/button&gt;
+  &lt;button class=&quot;secondary&quot;&gt;Month&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+          </details>
+        <p class="demo-back"><a href="#top" class="secondary">Back to top</a></p>
+      </section>
+
+      <section id="forms">
+        <h2>Forms</h2>
+        <p>Text fields, choices and other inputs, each wrapped in its label.</p>
+        <p class="demo-guidance"><strong>Accessibility:</strong> Wrap each field in its <code>label</code>, and link help or error text with <code>aria-describedby</code>.</p>
+        <h3>Text fields</h3>
+        <p>Put fields side by side in a <code>.grid</code>.</p>
+          <div class="demo-example">
+<div class="grid">
+  <label>Name
+    <input type="text" name="name" placeholder="Ada Lovelace" autocomplete="off">
+  </label>
+  <label>Email
+    <input type="email" name="email" placeholder="ada@example.com" autocomplete="off">
+  </label>
+</div>
+          </div>
+          <details class="demo-code">
+            <summary>Show HTML</summary>
+            <pre><code>&lt;div class=&quot;grid&quot;&gt;
+  &lt;label&gt;Name
+    &lt;input type=&quot;text&quot; name=&quot;name&quot; placeholder=&quot;Ada Lovelace&quot; autocomplete=&quot;off&quot;&gt;
+  &lt;/label&gt;
+  &lt;label&gt;Email
+    &lt;input type=&quot;email&quot; name=&quot;email&quot; placeholder=&quot;ada@example.com&quot; autocomplete=&quot;off&quot;&gt;
+  &lt;/label&gt;
+&lt;/div&gt;</code></pre>
+          </details>
+        <h3>Validation</h3>
+        <p>Set <code>aria-invalid</code> to show a valid or invalid state.</p>
+          <div class="demo-example">
+<label>Username
+  <input type="text" value="ada" aria-invalid="false" aria-describedby="username-help">
+  <small id="username-help">Looks good.</small>
+</label>
+<label>Password
+  <input type="password" aria-invalid="true" aria-describedby="password-help">
+  <small id="password-help">Must be at least 12 characters.</small>
+</label>
+          </div>
+          <details class="demo-code">
+            <summary>Show HTML</summary>
+            <pre><code>&lt;label&gt;Username
+  &lt;input type=&quot;text&quot; value=&quot;ada&quot; aria-invalid=&quot;false&quot; aria-describedby=&quot;username-help&quot;&gt;
+  &lt;small id=&quot;username-help&quot;&gt;Looks good.&lt;/small&gt;
+&lt;/label&gt;
+&lt;label&gt;Password
+  &lt;input type=&quot;password&quot; aria-invalid=&quot;true&quot; aria-describedby=&quot;password-help&quot;&gt;
+  &lt;small id=&quot;password-help&quot;&gt;Must be at least 12 characters.&lt;/small&gt;
+&lt;/label&gt;</code></pre>
+          </details>
+        <h3>Select and text area</h3>
+          <div class="demo-example">
+<label>Role
+  <select name="role">
+    <option>Editor</option>
+    <option>Viewer</option>
+  </select>
+</label>
+<label>Notes
+  <textarea name="notes" rows="3" placeholder="Write something…"></textarea>
+</label>
+          </div>
+          <details class="demo-code">
+            <summary>Show HTML</summary>
+            <pre><code>&lt;label&gt;Role
+  &lt;select name=&quot;role&quot;&gt;
+    &lt;option&gt;Editor&lt;/option&gt;
+    &lt;option&gt;Viewer&lt;/option&gt;
+  &lt;/select&gt;
+&lt;/label&gt;
+&lt;label&gt;Notes
+  &lt;textarea name=&quot;notes&quot; rows=&quot;3&quot; placeholder=&quot;Write something…&quot;&gt;&lt;/textarea&gt;
+&lt;/label&gt;</code></pre>
+          </details>
+        <h3>Choices</h3>
+        <p>Group related options in a <code>fieldset</code> with a <code>legend</code>.</p>
+          <div class="demo-example">
+<fieldset>
+  <legend>Preferences</legend>
+  <label><input type="checkbox" checked> Email me updates</label>
+  <label><input type="checkbox" role="switch" checked> Enable sync</label>
+  <label><input type="radio" name="plan" checked> Free</label>
+  <label><input type="radio" name="plan"> Plus</label>
+</fieldset>
+          </div>
+          <details class="demo-code">
+            <summary>Show HTML</summary>
+            <pre><code>&lt;fieldset&gt;
+  &lt;legend&gt;Preferences&lt;/legend&gt;
+  &lt;label&gt;&lt;input type=&quot;checkbox&quot; checked&gt; Email me updates&lt;/label&gt;
+  &lt;label&gt;&lt;input type=&quot;checkbox&quot; role=&quot;switch&quot; checked&gt; Enable sync&lt;/label&gt;
+  &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;plan&quot; checked&gt; Free&lt;/label&gt;
+  &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;plan&quot;&gt; Plus&lt;/label&gt;
+&lt;/fieldset&gt;</code></pre>
+          </details>
+        <h3>Search, range and file</h3>
+          <div class="demo-example">
+<input type="search" placeholder="Search">
+<label>Volume <input type="range" value="40"></label>
+<label>Upload <input type="file"></label>
+          </div>
+          <details class="demo-code">
+            <summary>Show HTML</summary>
+            <pre><code>&lt;input type=&quot;search&quot; placeholder=&quot;Search&quot;&gt;
+&lt;label&gt;Volume &lt;input type=&quot;range&quot; value=&quot;40&quot;&gt;&lt;/label&gt;
+&lt;label&gt;Upload &lt;input type=&quot;file&quot;&gt;&lt;/label&gt;</code></pre>
+          </details>
+        <h3>Float label</h3>
+        <p>A Blades extra: put the label text in a <code>span</code> before the field.</p>
+          <div class="demo-example">
+<label><span>Full name</span><input type="text" placeholder="Full name"></label>
+          </div>
+          <details class="demo-code">
+            <summary>Show HTML</summary>
+            <pre><code>&lt;label&gt;&lt;span&gt;Full name&lt;/span&gt;&lt;input type=&quot;text&quot; placeholder=&quot;Full name&quot;&gt;&lt;/label&gt;</code></pre>
+          </details>
+        <p class="demo-back"><a href="#top" class="secondary">Back to top</a></p>
+      </section>
+
+      <section id="table">
+        <h2>Table</h2>
+        <p>Tables lay out data in rows and columns; <code>.striped</code> adds a zebra tint.</p>
+        <p class="demo-guidance"><strong>When to use it:</strong> Use a table for data people compare across rows.</p>
+        <p class="demo-guidance"><strong>When not to use it:</strong> Don’t use a table for layout.</p>
+        <p class="demo-guidance"><strong>Accessibility:</strong> Give header cells <code>scope="col"</code>, and wrap wide tables in <code>.overflow-auto</code> so they scroll on small screens.</p>
+          <div class="demo-example">
+<div class="overflow-auto">
+  <table class="striped">
+    <thead>
+      <tr><th scope="col">Project</th><th scope="col">Status</th><th scope="col">Updated</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Recipe box</td><td>Live</td><td>3 Dec 2026</td></tr>
+      <tr><td>Reading list</td><td>In progress</td><td>28 Nov 2026</td></tr>
+      <tr><td>Garden log</td><td>Paused</td><td>14 Oct 2026</td></tr>
+    </tbody>
+  </table>
+</div>
+          </div>
+          <details class="demo-code">
+            <summary>Show HTML</summary>
+            <pre><code>&lt;div class=&quot;overflow-auto&quot;&gt;
+  &lt;table class=&quot;striped&quot;&gt;
+    &lt;thead&gt;
+      &lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;Project&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Status&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Updated&lt;/th&gt;&lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;&lt;td&gt;Recipe box&lt;/td&gt;&lt;td&gt;Live&lt;/td&gt;&lt;td&gt;3 Dec 2026&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;Reading list&lt;/td&gt;&lt;td&gt;In progress&lt;/td&gt;&lt;td&gt;28 Nov 2026&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;Garden log&lt;/td&gt;&lt;td&gt;Paused&lt;/td&gt;&lt;td&gt;14 Oct 2026&lt;/td&gt;&lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/div&gt;</code></pre>
+          </details>
+        <p class="demo-back"><a href="#top" class="secondary">Back to top</a></p>
+      </section>
+
+      <section id="timeline">
+        <h2>Timeline</h2>
+        <p>A Blades extra: a definition list with <code>class="timeline"</code> shows dated events.</p>
+          <div class="demo-example">
+<dl class="timeline">
+  <dt>2 Dec 2026</dt><dd>Started the prototype</dd>
+  <dt>5 Dec 2026</dt><dd>Visual pass</dd>
+</dl>
+          </div>
+          <details class="demo-code">
+            <summary>Show HTML</summary>
+            <pre><code>&lt;dl class=&quot;timeline&quot;&gt;
+  &lt;dt&gt;2 Dec 2026&lt;/dt&gt;&lt;dd&gt;Started the prototype&lt;/dd&gt;
+  &lt;dt&gt;5 Dec 2026&lt;/dt&gt;&lt;dd&gt;Visual pass&lt;/dd&gt;
+&lt;/dl&gt;</code></pre>
+          </details>
+        <p class="demo-back"><a href="#top" class="secondary">Back to top</a></p>
+      </section>
+
+      <section id="cards">
+        <h2>Cards</h2>
+        <p>Cards group related content. Put cards in a <code>.grid</code> to make a row.</p>
+        <p class="demo-guidance"><strong>When to use it:</strong> Use a card to group related content or a link to more of it.</p>
+        <h3>Bordered</h3>
+        <p>The default <code>article</code>.</p>
+          <div class="demo-example">
+<div class="grid">
+  <article><strong>Project management →</strong></article>
+  <article><strong>Engineering →</strong></article>
+  <article><strong>Design →</strong></article>
+</div>
+          </div>
+          <details class="demo-code">
+            <summary>Show HTML</summary>
+            <pre><code>&lt;div class=&quot;grid&quot;&gt;
+  &lt;article&gt;&lt;strong&gt;Project management →&lt;/strong&gt;&lt;/article&gt;
+  &lt;article&gt;&lt;strong&gt;Engineering →&lt;/strong&gt;&lt;/article&gt;
+  &lt;article&gt;&lt;strong&gt;Design →&lt;/strong&gt;&lt;/article&gt;
+&lt;/div&gt;</code></pre>
+          </details>
+        <h3>With header and footer</h3>
+          <div class="demo-example">
+<article>
+  <header><strong>Card header</strong></header>
+  The body of the card.
+  <footer><small>Card footer</small></footer>
+</article>
+          </div>
+          <details class="demo-code">
+            <summary>Show HTML</summary>
+            <pre><code>&lt;article&gt;
+  &lt;header&gt;&lt;strong&gt;Card header&lt;/strong&gt;&lt;/header&gt;
+  The body of the card.
+  &lt;footer&gt;&lt;small&gt;Card footer&lt;/small&gt;&lt;/footer&gt;
+&lt;/article&gt;</code></pre>
+          </details>
+        <p class="demo-back"><a href="#top" class="secondary">Back to top</a></p>
+      </section>
+
+      <section id="menus">
+        <h2>Menus</h2>
+        <p>Menus offer a short list of actions.</p>
+        <h3>Dropdown</h3>
+          <div class="demo-example">
+<details class="dropdown">
+  <summary>Actions</summary>
+  <ul>
+    <li><a href="#">Rename</a></li>
+    <li><a href="#">Duplicate</a></li>
+    <li><a href="#">Delete</a></li>
+  </ul>
+</details>
+          </div>
+          <details class="demo-code">
+            <summary>Show HTML</summary>
+            <pre><code>&lt;details class=&quot;dropdown&quot;&gt;
+  &lt;summary&gt;Actions&lt;/summary&gt;
+  &lt;ul&gt;
+    &lt;li&gt;&lt;a href=&quot;#&quot;&gt;Rename&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;#&quot;&gt;Duplicate&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;#&quot;&gt;Delete&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/details&gt;</code></pre>
+          </details>
+        <h3>Popover menu</h3>
+        <p>A Blades extra using the browser’s <code>popover</code> attribute; it needs no JavaScript. Give the button an <code>anchor-name</code> and the menu a matching <code>position-anchor</code>, with a name unique to each menu, so it opens under its button. Without them, some versions of Chrome (such as 131) put the menu in the top-left corner. Browsers without anchor positioning, such as Firefox 136, show the menu in the middle of the window instead.</p>
+          <div class="demo-example">
+<button class="secondary" popovertarget="share-menu" style="anchor-name: --share-menu">Share</button>
+<menu popover id="share-menu" style="position-anchor: --share-menu">
+  <li><a href="#">Copy link</a></li>
+  <li><a href="#">Open in new tab</a></li>
+</menu>
+          </div>
+          <details class="demo-code">
+            <summary>Show HTML</summary>
+            <pre><code>&lt;button class=&quot;secondary&quot; popovertarget=&quot;share-menu&quot; style=&quot;anchor-name: --share-menu&quot;&gt;Share&lt;/button&gt;
+&lt;menu popover id=&quot;share-menu&quot; style=&quot;position-anchor: --share-menu&quot;&gt;
+  &lt;li&gt;&lt;a href=&quot;#&quot;&gt;Copy link&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href=&quot;#&quot;&gt;Open in new tab&lt;/a&gt;&lt;/li&gt;
+&lt;/menu&gt;</code></pre>
+          </details>
+        <p class="demo-back"><a href="#top" class="secondary">Back to top</a></p>
+      </section>
+
+      <section id="dialogs">
+        <h2>Dialogs</h2>
+        <p>Dialogs ask for a decision before the page continues.</p>
+        <p class="demo-guidance"><strong>When to use it:</strong> Use a dialog to confirm something hard to undo, such as deleting. Keep it to a sentence and two buttons.</p>
+        <p class="demo-guidance"><strong>Accessibility:</strong> Open it with <code>showModal()</code>, so focus moves into the dialog and Escape closes it.</p>
+          <div class="demo-example">
+<button class="secondary" id="open-dialog">Delete page</button>
+<dialog id="demo-dialog">
+  <article>
+    <header>
+      <button aria-label="Close" rel="prev" data-close></button>
+      <p><strong>Delete this page?</strong></p>
+    </header>
+    <p>You can restore it from the bin for 30 days.</p>
+    <footer>
+      <button class="secondary" data-close>Cancel</button>
+      <button data-close>Delete</button>
+    </footer>
+  </article>
+</dialog>
+          </div>
+          <details class="demo-code">
+            <summary>Show HTML</summary>
+            <pre><code>&lt;button class=&quot;secondary&quot; id=&quot;open-dialog&quot;&gt;Delete page&lt;/button&gt;
+&lt;dialog id=&quot;demo-dialog&quot;&gt;
+  &lt;article&gt;
+    &lt;header&gt;
+      &lt;button aria-label=&quot;Close&quot; rel=&quot;prev&quot; data-close&gt;&lt;/button&gt;
+      &lt;p&gt;&lt;strong&gt;Delete this page?&lt;/strong&gt;&lt;/p&gt;
+    &lt;/header&gt;
+    &lt;p&gt;You can restore it from the bin for 30 days.&lt;/p&gt;
+    &lt;footer&gt;
+      &lt;button class=&quot;secondary&quot; data-close&gt;Cancel&lt;/button&gt;
+      &lt;button data-close&gt;Delete&lt;/button&gt;
+    &lt;/footer&gt;
+  &lt;/article&gt;
+&lt;/dialog&gt;</code></pre>
+          </details>
+        <p class="demo-back"><a href="#top" class="secondary">Back to top</a></p>
+      </section>
+
+      <section id="tooltips">
+        <h2>Tooltips</h2>
+        <p>Tooltips show a short hint on hover or focus, via <code>data-tooltip</code>.</p>
+        <p class="demo-guidance"><strong>When to use it:</strong> Use a tooltip for an optional hint.</p>
+        <p class="demo-guidance"><strong>When not to use it:</strong> Tooltips don’t appear on touch screens, so never put essential information in one.</p>
+          <div class="demo-example">
+<p><a href="#" data-tooltip="Opens in the editor">Hover or focus this link</a></p>
+          </div>
+          <details class="demo-code">
+            <summary>Show HTML</summary>
+            <pre><code>&lt;p&gt;&lt;a href=&quot;#&quot; data-tooltip=&quot;Opens in the editor&quot;&gt;Hover or focus this link&lt;/a&gt;&lt;/p&gt;</code></pre>
+          </details>
+        <p class="demo-back"><a href="#top" class="secondary">Back to top</a></p>
+      </section>
+
+      <section id="accordions">
+        <h2>Accordions</h2>
+        <p>A <code>details</code> element hides content until it’s opened.</p>
+        <p class="demo-guidance"><strong>When to use it:</strong> Use accordions for content most people don’t need, such as answers to less common questions.</p>
+        <p class="demo-guidance"><strong>When not to use it:</strong> If most readers need the content, show it.</p>
+          <div class="demo-example">
+<details>
+  <summary>Can I use paperblade.css without Blades?</summary>
+  <p>No: it only overrides Blades’ variables, so load Blades first.</p>
+</details>
+<details>
+  <summary>Does it need JavaScript?</summary>
+  <p>No.</p>
+</details>
+          </div>
+          <details class="demo-code">
+            <summary>Show HTML</summary>
+            <pre><code>&lt;details&gt;
+  &lt;summary&gt;Can I use paperblade.css without Blades?&lt;/summary&gt;
+  &lt;p&gt;No: it only overrides Blades’ variables, so load Blades first.&lt;/p&gt;
+&lt;/details&gt;
+&lt;details&gt;
+  &lt;summary&gt;Does it need JavaScript?&lt;/summary&gt;
+  &lt;p&gt;No.&lt;/p&gt;
+&lt;/details&gt;</code></pre>
+          </details>
+        <p class="demo-back"><a href="#top" class="secondary">Back to top</a></p>
+      </section>
+
+      <section id="progress">
+        <h2>Progress</h2>
+        <p>Progress bars show how far along a task is.</p>
+        <h3>Known progress</h3>
+          <div class="demo-example">
+<progress value="60" max="100"></progress>
+          </div>
+          <details class="demo-code">
+            <summary>Show HTML</summary>
+            <pre><code>&lt;progress value=&quot;60&quot; max=&quot;100&quot;&gt;&lt;/progress&gt;</code></pre>
+          </details>
+        <h3>Unknown progress</h3>
+        <p>Leave out <code>value</code> when you can’t tell how long something will take.</p>
+          <div class="demo-example">
+<progress></progress>
+          </div>
+          <details class="demo-code">
+            <summary>Show HTML</summary>
+            <pre><code>&lt;progress&gt;&lt;/progress&gt;</code></pre>
+          </details>
+        <p class="demo-back"><a href="#top" class="secondary">Back to top</a></p>
+      </section>
+
+  </main>
+
+  <script>
+    // Demo controls: theme and Blades compact mode.
+    // The same states can be set from the URL: ?theme=dark&compact
+    const root = document.documentElement;
+    const params = new URLSearchParams(location.search);
+    if (['light', 'dark'].includes(params.get('theme'))) {
+      root.dataset.theme = params.get('theme');
+      document.querySelector(`input[name="theme"][value="${params.get('theme')}"]`).checked = true;
+    }
+    if (params.has('compact')) {
+      root.setAttribute('data-compact', '');
+      document.getElementById('toggle-compact').checked = true;
+    }
+    document.querySelectorAll('input[name="theme"]').forEach((radio) => {
+      radio.addEventListener('change', () => {
+        if (radio.value === 'auto') root.removeAttribute('data-theme');
+        else root.dataset.theme = radio.value;
+      });
+    });
+    document.getElementById('toggle-compact').addEventListener('change', (event) => {
+      root.toggleAttribute('data-compact', event.target.checked);
+    });
+
+    // Dialog
+    const dialog = document.getElementById('demo-dialog');
+    document.getElementById('open-dialog').addEventListener('click', () => dialog.showModal());
+    dialog.querySelectorAll('[data-close]').forEach((button) => button.addEventListener('click', () => dialog.close()));
+  </script>
+</body>
+</html>

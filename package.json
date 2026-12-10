@@ -1,0 +1,12 @@
+{
+  "name": "paperblade.css",
+  "private": true,
+  "description": "A Notion-inspired theme for Blades CSS",
+  "license": "MIT",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2"
+  }
+}
