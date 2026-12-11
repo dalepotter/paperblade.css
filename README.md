@@ -1,5 +1,7 @@
 # paperblade.css
 
+![Run tests](https://github.com/<github-user>/paperblade.css/actions/workflows/test.yml/badge.svg)
+
 A Notion-inspired theme for [Blades CSS](https://blades.dev/).
 
 ## Development
@@ -20,6 +22,8 @@ npm ci
 npx playwright install chromium   # once; or set PW_CHANNEL=chrome to use an installed Google Chrome
 npm test
 ```
+
+They run on GitHub Actions for every push and pull request.
 
 ## Licence
 
