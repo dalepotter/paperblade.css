@@ -4,6 +4,8 @@
 
 A Notion-inspired theme for [Blades CSS](https://blades.dev/).
 
+**Demo:** <https://dalepotter.github.io/paperblade.css/>
+
 ## Development
 
 Open `demo.html` through a local web server, so the relative stylesheet path resolves:
@@ -24,6 +26,7 @@ npm test
 ```
 
 They run on GitHub Actions for every push and pull request.
+After they pass on `main`, the demo is deployed to GitHub Pages. This needs a one-off setting: **Settings → Pages → Source: GitHub Actions**.
 
 ## Licence
 
