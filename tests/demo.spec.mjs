@@ -1,8 +1,9 @@
 import { test, expect } from '@playwright/test';
 import { DEMO, styleOf } from './helpers.mjs';
 
-test('the page loads Blades', async ({ page }) => {
-  await page.goto(DEMO);
+test('?plain switches paperblade.css off, leaving plain Blades', async ({ page }) => {
+  await page.goto(`${DEMO}?plain`);
+  expect(await page.locator('#paperblade').evaluate((link) => link.disabled)).toBe(true);
   const { 'font-family': font } = await styleOf(page, 'body', ['font-family']);
   expect(font).toMatch(/^system-ui/);
 });

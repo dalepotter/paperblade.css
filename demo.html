@@ -4,7 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>paperblade.css demo</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5.3.0/index.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@sveti/blades@3.1.4/css/blades.min.css">
+  <!-- Local path, so the demo always shows this copy of paperblade.css -->
+  <link rel="stylesheet" href="./paperblade.css" id="paperblade">
   <style>
     /* Demo-only chrome. Not part of paperblade.css. */
     .demo-toolbar {
@@ -22,6 +25,8 @@
 
     /* Intro */
     .demo-intro { padding-block: 3rem; }
+    /* Let the long stylesheet URLs wrap rather than scroll sideways */
+    .demo-intro pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
     .demo-lead { font-size: 1.25rem; line-height: 1.75rem; }
 
     /* Contents: categories in columns */
@@ -54,6 +59,10 @@
     .demo-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: .5rem; }
     .demo-swatches .callout { margin-bottom: 0; }
     .demo-row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+
+    /* Footer: credits and disclaimer */
+    .demo-footer { padding-block: 1.5rem 3rem; border-top: 1px solid var(--pico-muted-border-color); color: var(--pico-muted-color); }
+    .demo-footer p { margin-bottom: 0; color: inherit; font-size: .875rem; }
   </style>
 </head>
 <body>
@@ -64,6 +73,7 @@
       <label><input type="radio" name="theme" value="light"> Light</label>
       <label><input type="radio" name="theme" value="dark"> Dark</label>
     </fieldset>
+    <label><input type="checkbox" role="switch" id="toggle-paperblade" checked> paperblade.css</label>
     <label><input type="checkbox" role="switch" id="toggle-compact"> Blades compact mode</label>
   </div>
 
@@ -72,7 +82,12 @@
       <header class="demo-intro" id="top">
         <h1>paperblade.css</h1>
         <p class="demo-lead">A Notion-inspired theme for <a href="https://blades.dev/">Blades CSS</a>.</p>
-        <p>This page shows every element and component. Each section says what the component is for, shows it, and gives its HTML. Use the toolbar to switch theme.</p>
+        <p>This page shows every element and component. Each section says what the component is for, shows it, and gives its HTML. Use the toolbar to switch theme, or to turn paperblade.css off and compare with plain Blades.</p>
+        <h2>How to load it</h2>
+        <p>Add three stylesheets to your page’s <code>&lt;head&gt;</code>, in this order: the Inter typeface, Blades CSS, then paperblade.css.</p>
+        <pre><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5.3.0/index.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/@sveti/blades@3.1.4/css/blades.min.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/gh/dalepotter/paperblade.css@v1.0.0/paperblade.css&quot;&gt;</code></pre>
       </header>
 
       <div class="demo-contents" role="navigation" aria-label="Contents">
@@ -742,9 +757,15 @@
 
   </main>
 
+  <footer class="container demo-footer">
+    <div class="measure">
+      <p>Design values are taken from Notion’s public website. paperblade.css is not affiliated with or endorsed by Notion Labs. Built on <a href="https://blades.dev/" class="secondary">Blades CSS</a>.</p>
+    </div>
+  </footer>
+
   <script>
-    // Demo controls: theme and Blades compact mode.
-    // The same states can be set from the URL: ?theme=dark&compact
+    // Demo controls: theme, paperblade.css on/off, Blades compact mode.
+    // The same states can be set from the URL: ?theme=dark&compact&plain
     const root = document.documentElement;
     const params = new URLSearchParams(location.search);
     if (['light', 'dark'].includes(params.get('theme'))) {
@@ -755,11 +776,18 @@
       root.setAttribute('data-compact', '');
       document.getElementById('toggle-compact').checked = true;
     }
+    if (params.has('plain')) {
+      document.getElementById('paperblade').disabled = true;
+      document.getElementById('toggle-paperblade').checked = false;
+    }
     document.querySelectorAll('input[name="theme"]').forEach((radio) => {
       radio.addEventListener('change', () => {
         if (radio.value === 'auto') root.removeAttribute('data-theme');
         else root.dataset.theme = radio.value;
       });
+    });
+    document.getElementById('toggle-paperblade').addEventListener('change', (event) => {
+      document.getElementById('paperblade').disabled = !event.target.checked;
     });
     document.getElementById('toggle-compact').addEventListener('change', (event) => {
       root.toggleAttribute('data-compact', event.target.checked);
